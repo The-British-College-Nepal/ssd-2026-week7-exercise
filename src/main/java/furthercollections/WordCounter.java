@@ -1,3 +1,4 @@
+
 package furthercollections;
 
 import java.util.Collections;
@@ -25,7 +26,16 @@ public class WordCounter {
      * @param word the word to record
      */
     private void addWord(String word) {
-        // TODO (Issue #2): Ignore null/empty words; increment existing count or put 1
+
+        if (word == null || word.isEmpty()) {
+            return;
+        }
+
+        if (wordMap.containsKey(word)) {
+            wordMap.put(word, wordMap.get(word) + 1);
+        } else {
+            wordMap.put(word, 1);
+        }
     }
 
     /**
@@ -34,7 +44,16 @@ public class WordCounter {
      * @param sentence the input sentence
      */
     public void addSentence(String sentence) {
-        // TODO (Issue #2): Split sentence on spaces (" ") and pass each word to addWord()
+
+        if (sentence == null || sentence.isEmpty()) {
+            return;
+        }
+
+        String[] words = sentence.split(" ");
+
+        for (String word : words) {
+            addWord(word);
+        }
     }
 
     /**
@@ -50,6 +69,9 @@ public class WordCounter {
      * Outputs the results of the word count to System.out.
      */
     public void outputResults() {
-        // TODO (Issue #2): Print each entry as "<word> : <count>"
+
+        for (String word : wordMap.keySet()) {
+            System.out.println(word + " : " + wordMap.get(word));
+        }
     }
 }
